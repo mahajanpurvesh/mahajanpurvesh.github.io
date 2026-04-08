@@ -15,7 +15,6 @@
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--accent2);text-decoration:none}
 
-/* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-weight:700;font-size:18px;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .nav-links{display:flex;gap:28px;list-style:none}
@@ -28,33 +27,61 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.8
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 32px 60px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-200px;left:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(108,99,255,.15) 0%,transparent 70%);pointer-events:none}
 .hero::after{content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(56,189,248,.1) 0%,transparent 70%);pointer-events:none}
-.hero-inner{max-width:1100px;width:100%;display:flex;align-items:center;gap:80px;flex-wrap:wrap;justify-content:center}
-.hero-photo{flex-shrink:0;position:relative}
-.hero-photo img{width:260px;height:260px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid var(--accent);box-shadow:0 0 40px rgba(108,99,255,.4)}
-.hero-photo::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px dashed rgba(108,99,255,.3);animation:spin 20s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.hero-inner{max-width:1100px;width:100%;display:flex;align-items:center;gap:60px;flex-wrap:wrap;justify-content:center}
+
+/* LEFT TEXT */
 .hero-text{flex:1;min-width:280px}
 .hero-badge{display:inline-block;background:rgba(108,99,255,.15);color:var(--accent2);border:1px solid rgba(108,99,255,.3);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:20px}
 .hero-name{font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.1;margin-bottom:12px}
 .hero-name span{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero-title{font-size:20px;color:var(--muted);margin-bottom:20px;font-weight:400}
-.hero-desc{font-size:15px;line-height:1.8;color:#aaaacc;max-width:520px;margin-bottom:32px}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-desc{font-size:15px;line-height:1.8;color:#aaaacc;max-width:520px;margin-bottom:28px}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
 .btn-primary{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,99,255,.4)}
 .btn-secondary{background:transparent;color:var(--text);padding:12px 28px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--border);cursor:pointer;transition:border-color .2s,background .2s}
 .btn-secondary:hover{border-color:var(--accent);background:rgba(108,99,255,.08)}
-.hero-stats{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}
-.stat{text-align:center}
-.stat-num{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* SOCIAL LINKS */
+.social-links{display:flex;gap:12px;margin-bottom:32px}
+.social-btn{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s;text-decoration:none}
+.social-btn:hover{border-color:var(--accent);background:rgba(108,99,255,.1);color:var(--text)}
+.social-btn svg{width:16px;height:16px;flex-shrink:0}
+
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.stat{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px 20px;text-align:center;min-width:90px}
+.stat-num{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ANIMATED CODE PANEL */
+.hero-visual{flex-shrink:0;width:420px;max-width:100%}
+.code-window{background:#0d0d16;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.code-titlebar{background:#1a1a28;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#ffbd2e}.dot-g{background:#28c840}
+.code-filename{margin-left:8px;font-size:12px;color:var(--muted);font-family:monospace}
+.code-body{padding:20px;font-family:'Courier New',monospace;font-size:13px;line-height:1.8;min-height:320px}
+.code-line{display:flex;gap:16px;align-items:flex-start}
+.ln{color:#3a3a55;min-width:20px;user-select:none;font-size:12px;padding-top:1px}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.op{color:#89ddff}.var{color:#f07178}.num{color:#f78c6c}.cls{color:#ffcb6b}
+.cursor{display:inline-block;width:2px;height:14px;background:var(--accent2);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* TECH STACK STRIP */
+.tech-strip{margin-top:16px;background:#0d0d16;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.tech-strip-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-family:monospace}
+.tech-icons{display:flex;flex-wrap:wrap;gap:8px}
+.tech-pill{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--text)}
+.tech-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 /* SECTION */
 section{padding:90px 32px;max-width:1100px;margin:0 auto}
 .sec-label{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
 .sec-title{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:48px;line-height:1.2}
 .sec-title span{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
 
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
@@ -68,7 +95,7 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
 /* SKILLS */
 .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .skill-group{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
-.skill-group-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:18px;color:var(--text)}
+.skill-group-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:18px}
 .skill-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badge{background:rgba(108,99,255,.12);color:var(--accent2);border:1px solid rgba(108,99,255,.25);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
@@ -84,7 +111,7 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
 .tl-dot{position:absolute;left:-38px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
 .tl-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px 28px}
 .tl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-.tl-company{font-size:18px;font-weight:700;color:var(--text)}
+.tl-company{font-size:18px;font-weight:700}
 .tl-period{font-size:12px;color:var(--muted);background:var(--bg3);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
 .tl-role{font-size:14px;color:var(--accent2);font-weight:600;margin-bottom:16px}
 .tl-project{background:var(--bg3);border-radius:10px;padding:16px;margin-bottom:12px;border-left:3px solid var(--accent)}
@@ -112,26 +139,20 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
 .contact-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px 28px;display:flex;align-items:center;gap:14px;min-width:220px}
 .contact-card-icon{width:42px;height:42px;border-radius:10px;background:rgba(108,99,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .contact-info-label{font-size:11px;color:var(--muted);margin-bottom:3px}
-.contact-info-val{font-size:13px;font-weight:600;color:var(--text)}
+.contact-info-val{font-size:13px;font-weight:600}
 
-/* EDU */
 .edu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;display:flex;align-items:center;gap:24px;max-width:600px}
 .edu-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
-.edu-degree{font-size:17px;font-weight:700;margin-bottom:4px}
-.edu-field{font-size:14px;color:var(--accent2);margin-bottom:4px}
 
-/* RESPONSIVE */
 @media(max-width:700px){
   .about-grid{grid-template-columns:1fr}
   nav .nav-links{display:none}
-  .hero-inner{gap:40px}
-  .hero-photo img{width:200px;height:200px}
+  .hero-visual{width:100%}
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">PM</div>
   <ul class="nav-links">
@@ -147,23 +168,61 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-photo">
-      <img src="data:image/jpeg;base64,PLACEHOLDER_BASE64" alt="Purvesh Mahajan" id="heroImg"/>
-    </div>
+    <!-- LEFT -->
     <div class="hero-text">
       <div class="hero-badge">✦ Open to Opportunities</div>
       <h1 class="hero-name">Purvesh<br/><span>Mahajan</span></h1>
       <p class="hero-title">Sr. Power Platform Developer</p>
-      <p class="hero-desc">Results-driven developer with 5+ years of experience designing enterprise-grade business applications and automation solutions using Microsoft Power Platform.</p>
+      <p class="hero-desc">5+ years building enterprise-grade Power Apps, automations & BI dashboards. Turning complex business problems into elegant low-code solutions.</p>
       <div class="hero-btns">
         <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work</button>
         <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
       </div>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/purveshmahajan" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://mahajanpurvesh.github.io/" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="mailto:purumahajan0707@gmail.com" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          Email Me
+        </a>
+      </div>
       <div class="hero-stats">
-        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
-        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Workflows Built</div></div>
-        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Key Projects</div></div>
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Exp.</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Workflows</div></div>
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Projects</div></div>
         <div class="stat"><div class="stat-num">2</div><div class="stat-label">Companies</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: ANIMATED CODE + TECH STACK -->
+    <div class="hero-visual">
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          <span class="code-filename">powerPlatform.js</span>
+        </div>
+        <div class="code-body" id="codeBody"></div>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-strip-label">// Tech Stack</div>
+        <div class="tech-icons">
+          <div class="tech-pill"><div class="tech-dot" style="background:#6c63ff"></div>Power Apps</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#38bdf8"></div>Power Automate</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#34d399"></div>Dataverse</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#fbbf24"></div>Power BI</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#f07178"></div>SharePoint</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#c792ea"></div>Salesforce</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#82aaff"></div>REST APIs</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#ec4899"></div>Adobe Sign</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#ff9f43"></div>SQL</div>
+          <div class="tech-pill"><div class="tech-dot" style="background:#00cec9"></div>GCP BigQuery</div>
+        </div>
       </div>
     </div>
   </div>
@@ -178,7 +237,7 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
     <div class="about-text">
       <p>I'm a Senior Power Platform Developer based in Pune, Maharashtra with over 5 years of hands-on experience delivering enterprise-grade business applications and automation solutions.</p>
       <p>My expertise spans Canvas & Model-Driven Apps, Power Automate flows, Dataverse architecture, and real-time BI dashboards. I thrive on translating complex business challenges into elegant, scalable low-code solutions.</p>
-      <p>I've led full solution lifecycle projects — from requirements gathering and Solution Design Documents (SDDs) all the way through UAT, production deployment, and Hypercare — for clients like Pfizer.</p>
+      <p>I've led full solution lifecycle projects — from requirements gathering and SDDs all the way through UAT, production deployment, and Hypercare — for clients like Pfizer.</p>
     </div>
     <div class="info-grid">
       <div class="info-item"><div class="info-label">Location</div><div class="info-val">Pune, Maharashtra</div></div>
@@ -199,39 +258,27 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
   <div class="skill-groups">
     <div class="skill-group">
       <div class="skill-group-title"><div class="skill-icon" style="background:rgba(108,99,255,.2)">⚡</div>Power Apps</div>
-      <div class="badges">
-        <span class="badge">Canvas Apps</span><span class="badge">Model-Driven Apps</span><span class="badge">Custom Pages</span><span class="badge">Business Rules</span><span class="badge">PCF Controls</span>
-      </div>
+      <div class="badges"><span class="badge">Canvas Apps</span><span class="badge">Model-Driven Apps</span><span class="badge">Custom Pages</span><span class="badge">Business Rules</span><span class="badge">PCF Controls</span></div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title"><div class="skill-icon" style="background:rgba(56,189,248,.15)">🔄</div>Power Automate</div>
-      <div class="badges">
-        <span class="badge teal">Cloud Flows</span><span class="badge teal">Scheduled Flows</span><span class="badge teal">BPF</span><span class="badge teal">HTTP Connectors</span><span class="badge teal">Custom Connectors</span>
-      </div>
+      <div class="badges"><span class="badge teal">Cloud Flows</span><span class="badge teal">Scheduled Flows</span><span class="badge teal">BPF</span><span class="badge teal">HTTP Connectors</span><span class="badge teal">Custom Connectors</span></div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title"><div class="skill-icon" style="background:rgba(52,211,153,.15)">🗄️</div>Dataverse</div>
-      <div class="badges">
-        <span class="badge green">Table Design</span><span class="badge green">Forms & Views</span><span class="badge green">Relationships</span><span class="badge green">Field Validation</span>
-      </div>
+      <div class="badges"><span class="badge green">Table Design</span><span class="badge green">Forms & Views</span><span class="badge green">Relationships</span><span class="badge green">Field Validation</span></div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title"><div class="skill-icon" style="background:rgba(251,191,36,.15)">🔗</div>Integrations</div>
-      <div class="badges">
-        <span class="badge amber">REST APIs</span><span class="badge amber">SharePoint</span><span class="badge amber">Adobe Sign</span><span class="badge amber">Salesforce</span><span class="badge amber">SQL</span><span class="badge amber">GCP BigQuery</span>
-      </div>
+      <div class="badges"><span class="badge amber">REST APIs</span><span class="badge amber">SharePoint</span><span class="badge amber">Adobe Sign</span><span class="badge amber">Salesforce</span><span class="badge amber">SQL</span><span class="badge amber">GCP BigQuery</span></div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title"><div class="skill-icon" style="background:rgba(236,72,153,.15)">📊</div>Visualization & BI</div>
-      <div class="badges">
-        <span class="badge pink">Power BI</span><span class="badge pink">Splunk</span><span class="badge pink">Tableau</span><span class="badge pink">KPI Dashboards</span>
-      </div>
+      <div class="badges"><span class="badge pink">Power BI</span><span class="badge pink">Splunk</span><span class="badge pink">Tableau</span><span class="badge pink">KPI Dashboards</span></div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title"><div class="skill-icon" style="background:rgba(108,99,255,.2)">🛠️</div>Tools & Other</div>
-      <div class="badges">
-        <span class="badge">Python</span><span class="badge">JavaScript</span><span class="badge">Automation Anywhere</span><span class="badge">Jira</span><span class="badge">Microsoft Teams</span>
-      </div>
+      <div class="badges"><span class="badge">Python</span><span class="badge">JavaScript</span><span class="badge">Automation Anywhere</span><span class="badge">Jira</span><span class="badge">Microsoft Teams</span></div>
     </div>
   </div>
 </section>
@@ -263,7 +310,7 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
         <div class="tl-project">
           <div class="tl-project-name">🏠 Resource Assessment Portal (Internal)</div>
           <ul class="tl-list">
-            <li>Built a Power Apps portal on Dataverse to track project assignments and bench availability across the organisation.</li>
+            <li>Built a Power Apps portal on Dataverse to track project assignments and bench availability organisation-wide.</li>
             <li>Automated assignment notifications and audit log tracking via Power Automate flows.</li>
           </ul>
         </div>
@@ -280,7 +327,7 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
         <ul class="tl-list" style="margin-top:8px">
           <li>Developed 10+ Power Automate workflows integrated with SharePoint to streamline business process operations.</li>
           <li>Designed and delivered Power Apps solutions for request management, integrated with Dataverse and Power BI.</li>
-          <li>Built exception handling, status-based notification flows, and business process automation using Cloud Flows and custom connectors.</li>
+          <li>Built exception handling, status-based notification flows, and BPA using Cloud Flows and custom connectors.</li>
           <li>Led Proof of Concepts (POCs) and collaborated with business analysts to gather and document requirements.</li>
           <li>Drafted Solution Design Documents (SDDs) and ensured delivery quality via peer code reviews.</li>
           <li>Provided Hypercare and production deployment support for enterprise applications.</li>
@@ -342,8 +389,8 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
   <div class="edu-card">
     <div class="edu-icon">🎓</div>
     <div>
-      <div class="edu-degree">Bachelor of Engineering (B.E.)</div>
-      <div class="edu-field">Computer Science / Information Technology</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:4px">Bachelor of Engineering (B.E.)</div>
+      <div style="font-size:14px;color:var(--accent2);margin-bottom:4px">Computer Science / Information Technology</div>
       <div style="font-size:13px;color:var(--muted);margin-top:4px">Maharashtra, India</div>
     </div>
   </div>
@@ -357,27 +404,9 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
     <div class="contact-title">Ready to work <span style="background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">together?</span></div>
     <div class="contact-sub">I'm currently open to new opportunities. Let's build something great.</div>
     <div class="contact-cards">
-      <div class="contact-card">
-        <div class="contact-card-icon">📧</div>
-        <div>
-          <div class="contact-info-label">Email</div>
-          <div class="contact-info-val">purumahajan0707@gmail.com</div>
-        </div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-card-icon">📱</div>
-        <div>
-          <div class="contact-info-label">Phone</div>
-          <div class="contact-info-val">+91-8796817605</div>
-        </div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-card-icon">📍</div>
-        <div>
-          <div class="contact-info-label">Location</div>
-          <div class="contact-info-val">Pune, Maharashtra</div>
-        </div>
-      </div>
+      <div class="contact-card"><div class="contact-card-icon">📧</div><div><div class="contact-info-label">Email</div><div class="contact-info-val">purumahajan0707@gmail.com</div></div></div>
+      <div class="contact-card"><div class="contact-card-icon">📱</div><div><div class="contact-info-label">Phone</div><div class="contact-info-val">+91-8796817605</div></div></div>
+      <div class="contact-card"><div class="contact-card-icon">📍</div><div><div class="contact-info-label">Location</div><div class="contact-info-val">Pune, Maharashtra</div></div></div>
     </div>
   </div>
 </section>
@@ -387,17 +416,50 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
 </footer>
 
 <script>
-const img = document.getElementById('heroImg');
-img.onerror = function(){
-  this.style.display='none';
-  const p = this.parentElement;
-  const d = document.createElement('div');
-  d.style.cssText='width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,#6c63ff,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#fff;border:4px solid #6c63ff';
-  d.textContent='PM';
-  p.appendChild(d);
-};
+const lines = [
+  {t:'cm', c:'// Sr. Power Platform Developer'},
+  {t:'cm', c:'// 5+ years · Pune, India'},
+  {t:'blank'},
+  {t:'kw', c:'const ', rest:[{t:'var',c:'developer'},{t:'op',c:' = {'}]},
+  {t:'prop', k:'  name', v:'"Purvesh Mahajan"'},
+  {t:'prop', k:'  experience', v:'"5+ Years"'},
+  {t:'prop', k:'  role', v:'"Sr. Power Platform Dev"'},
+  {t:'prop', k:'  location', v:'"Pune, India"'},
+  {t:'blank'},
+  {t:'prop', k:'  skills', v:'['},
+  {t:'arr', c:'    "Power Apps", "Power Automate"'},
+  {t:'arr', c:'    "Dataverse", "Power BI"'},
+  {t:'arr', c:'    "REST APIs", "SharePoint"'},
+  {t:'raw', c:'  ],'},
+  {t:'blank'},
+  {t:'raw', c:'  <span class="fn">buildSolution</span><span class="op">(</span><span class="var">challenge</span><span class="op">) {</span>'},
+  {t:'raw', c:'    <span class="kw">return</span> <span class="fn">lowCode</span><span class="op">.</span><span class="fn">solve</span><span class="op">(</span><span class="var">challenge</span><span class="op">);</span>'},
+  {t:'raw', c:'  <span class="op">}</span>'},
+  {t:'raw', c:'<span class="op">};</span>'},
+];
 
-fetch('data:image/jpeg;base64,PLACEHOLDER_BASE64').catch(()=>{img.onerror()});
+function renderLine(l){
+  if(l.t==='blank') return '<div style="height:8px"></div>';
+  if(l.t==='cm') return `<div class="code-line"><span class="ln"></span><span class="cm">${l.c}</span></div>`;
+  if(l.t==='kw') return `<div class="code-line"><span class="ln"></span><span class="kw">${l.c}</span>${(l.rest||[]).map(r=>`<span class="${r.t}">${r.c}</span>`).join('')}</div>`;
+  if(l.t==='prop') return `<div class="code-line"><span class="ln"></span><span class="var">${l.k}</span><span class="op">: </span><span class="str">${l.v}</span><span class="op">,</span></div>`;
+  if(l.t==='arr') return `<div class="code-line"><span class="ln"></span><span class="str">${l.c}</span></div>`;
+  if(l.t==='raw') return `<div class="code-line"><span class="ln"></span>${l.c}</div>`;
+  return '';
+}
+
+const body = document.getElementById('codeBody');
+let idx = 0;
+function typeLine(){
+  if(idx < lines.length){
+    body.innerHTML += renderLine(lines[idx]);
+    idx++;
+    setTimeout(typeLine, idx < 4 ? 120 : 80);
+  } else {
+    body.innerHTML += '<div class="code-line"><span class="ln"></span><span class="cursor"></span></div>';
+  }
+}
+setTimeout(typeLine, 600);
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
   a.addEventListener('click',e=>{
@@ -413,18 +475,6 @@ document.querySelectorAll('.proj-card,.skill-group,.tl-card,.edu-card').forEach(
   el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s,transform .5s';
   obs.observe(el);
 });
-</script>
-
-<script>
-(function(){
-  const photoUrl = "PHOTO_URL_PLACEHOLDER";
-  const imgEl = document.getElementById('heroImg');
-  if(!photoUrl.startsWith('PHOTO')){
-    imgEl.src = photoUrl;
-  } else {
-    imgEl.onerror();
-  }
-})();
 </script>
 </body>
 </html>
