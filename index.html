@@ -7,147 +7,187 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a26;
-  --accent:#6c63ff;--accent2:#a78bfa;--accent3:#38bdf8;
-  --text:#e8e8f0;--muted:#8888aa;--border:#2a2a3a;
-  --card:#14141e;--card2:#1e1e2e;
+  --bg:#07070f;--bg2:#0f0f1a;--bg3:#161624;--bg4:#1e1e30;
+  --accent:#7c6fff;--a2:#a78bfa;--a3:#38bdf8;--a4:#34d399;
+  --text:#eeeef5;--sub:#9898b8;--muted:#55556a;--border:#21213a;
+  --card:#0f0f1c;--card2:#13131f;
+  --grad:linear-gradient(135deg,#7c6fff,#38bdf8);
 }
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
-a{color:var(--accent2);text-decoration:none}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-weight:700;font-size:18px;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{color:var(--muted);font-size:14px;transition:color .2s}
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,7,15,.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(124,111,255,.12)}
+.nav-logo{font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--sub);font-size:13px;font-weight:500;letter-spacing:.3px;transition:color .2s}
 .nav-links a:hover{color:var(--text)}
-.nav-btn{background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600;transition:opacity .2s}
-.nav-btn:hover{opacity:.85}
+.nav-cta{background:var(--accent);color:#fff;border:none;padding:9px 22px;border-radius:22px;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.3px;transition:all .2s}
+.nav-cta:hover{background:#6c5fff;transform:translateY(-1px)}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 32px 60px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-200px;left:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(108,99,255,.15) 0%,transparent 70%);pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(56,189,248,.1) 0%,transparent 70%);pointer-events:none}
-.hero-inner{max-width:1100px;width:100%;display:flex;align-items:center;gap:60px;flex-wrap:wrap;justify-content:center}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 40px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18}
+.orb1{width:500px;height:500px;background:#7c6fff;top:-100px;left:-150px}
+.orb2{width:400px;height:400px;background:#38bdf8;bottom:-50px;right:-100px}
+.orb3{width:300px;height:300px;background:#34d399;top:40%;left:40%;transform:translate(-50%,-50%)}
+.hero-inner{max-width:1160px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
 
-/* LEFT TEXT */
-.hero-text{flex:1;min-width:280px}
-.hero-badge{display:inline-block;background:rgba(108,99,255,.15);color:var(--accent2);border:1px solid rgba(108,99,255,.3);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:20px}
-.hero-name{font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.1;margin-bottom:12px}
-.hero-name span{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero-title{font-size:20px;color:var(--muted);margin-bottom:20px;font-weight:400}
-.hero-desc{font-size:15px;line-height:1.8;color:#aaaacc;max-width:520px;margin-bottom:28px}
+/* HERO LEFT */
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--a4);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.eyebrow-text{font-size:13px;font-weight:600;color:var(--a4);text-transform:uppercase;letter-spacing:2px}
+.hero-name{font-size:clamp(40px,5.5vw,68px);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:8px}
+.hero-name .first{color:var(--text)}
+.hero-name .last{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-role{font-size:18px;color:var(--sub);font-weight:400;margin-bottom:24px;letter-spacing:.2px}
+.hero-desc{font-size:15px;line-height:1.85;color:#7878a0;max-width:480px;margin-bottom:36px}
 
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
-.btn-primary{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,99,255,.4)}
-.btn-secondary{background:transparent;color:var(--text);padding:12px 28px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--border);cursor:pointer;transition:border-color .2s,background .2s}
-.btn-secondary:hover{border-color:var(--accent);background:rgba(108,99,255,.08)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn-grad{background:var(--grad);color:#fff;padding:13px 30px;border-radius:10px;font-weight:700;font-size:14px;border:none;cursor:pointer;letter-spacing:.3px;transition:all .2s}
+.btn-grad:hover{opacity:.88;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);padding:13px 30px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.btn-outline:hover{border-color:var(--accent);background:rgba(124,111,255,.08)}
 
-/* SOCIAL LINKS */
-.social-links{display:flex;gap:12px;margin-bottom:32px}
-.social-btn{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s;text-decoration:none}
-.social-btn:hover{border-color:var(--accent);background:rgba(108,99,255,.1);color:var(--text)}
-.social-btn svg{width:16px;height:16px;flex-shrink:0}
+.social-row{display:flex;gap:10px;margin-bottom:44px}
+.soc-btn{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--sub);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none}
+.soc-btn:hover{border-color:var(--accent);color:var(--text);background:rgba(124,111,255,.1)}
+.soc-btn svg{width:14px;height:14px;flex-shrink:0}
 
-.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
-.stat{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px 20px;text-align:center;min-width:90px}
-.stat-num{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:14px;overflow:hidden}
+.stat-box{background:var(--card2);padding:18px 16px;text-align:center}
+.stat-n{font-size:28px;font-weight:900;letter-spacing:-1px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.8px}
 
-/* ANIMATED CODE PANEL */
-.hero-visual{flex-shrink:0;width:420px;max-width:100%}
-.code-window{background:#0d0d16;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.code-titlebar{background:#1a1a28;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
-.dot{width:12px;height:12px;border-radius:50%}
-.dot-r{background:#ff5f57}.dot-y{background:#ffbd2e}.dot-g{background:#28c840}
-.code-filename{margin-left:8px;font-size:12px;color:var(--muted);font-family:monospace}
-.code-body{padding:20px;font-family:'Courier New',monospace;font-size:13px;line-height:1.8;min-height:320px}
-.code-line{display:flex;gap:16px;align-items:flex-start}
-.ln{color:#3a3a55;min-width:20px;user-select:none;font-size:12px;padding-top:1px}
-.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
-.op{color:#89ddff}.var{color:#f07178}.num{color:#f78c6c}.cls{color:#ffcb6b}
-.cursor{display:inline-block;width:2px;height:14px;background:var(--accent2);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+/* HERO RIGHT — CODE TERMINAL */
+.terminal{background:#080810;border:1px solid rgba(124,111,255,.2);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset}
+.term-bar{background:#0e0e1c;padding:14px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(124,111,255,.1)}
+.tb{width:12px;height:12px;border-radius:50%}
+.tb1{background:#ff5f57}.tb2{background:#febc2e}.tb3{background:#28c840}
+.term-title{margin-left:10px;font-size:12px;color:var(--muted);font-family:monospace;flex:1;text-align:center}
+.term-body{padding:22px 20px;font-family:'Courier New',Consolas,monospace;font-size:13px;line-height:1.9;min-height:340px}
+.cl{display:flex;gap:14px}
+.ln{color:#2e2e50;min-width:18px;font-size:11px;padding-top:2px;user-select:none}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}
+.cm{color:#3d3d60;font-style:italic}.op{color:#89ddff}
+.vr{color:#f07178}.nm{color:#f78c6c}.cls{color:#ffcb6b}
+.cursor{display:inline-block;width:2px;height:13px;background:var(--a2);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:1px}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 
-/* TECH STACK STRIP */
-.tech-strip{margin-top:16px;background:#0d0d16;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
-.tech-strip-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-family:monospace}
-.tech-icons{display:flex;flex-wrap:wrap;gap:8px}
-.tech-pill{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--text)}
-.tech-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+/* STACK STRIP */
+.stack-strip{background:#080810;border:1px solid rgba(124,111,255,.15);border-radius:14px;padding:16px 18px;margin-top:14px}
+.stack-label{font-size:11px;color:var(--muted);font-family:monospace;margin-bottom:12px;letter-spacing:.5px}
+.stack-pills{display:flex;flex-wrap:wrap;gap:7px}
+.sp{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--sub);transition:all .2s}
+.sp:hover{border-color:rgba(124,111,255,.4);color:var(--text)}
+.sd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 
-/* SECTION */
-section{padding:90px 32px;max-width:1100px;margin:0 auto}
-.sec-label{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
-.sec-title{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:48px;line-height:1.2}
-.sec-title span{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+/* SECTION WRAPPER */
+.wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+.sec{padding:100px 0}
+.sec-head{margin-bottom:56px}
+.sec-tag{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:10px}
+.sec-h{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-1px;line-height:1.15}
+.sec-h em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sec-sub{font-size:15px;color:var(--sub);margin-top:12px;max-width:560px;line-height:1.7}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border) 30%,var(--border) 70%,transparent)}
 
 /* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.about-text{font-size:16px;line-height:1.9;color:#aaaacc}
-.about-text p{margin-bottom:16px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.info-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
-.info-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.info-val{font-size:14px;font-weight:600;color:var(--text)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.about-p{font-size:15px;line-height:1.9;color:#7878a0;margin-bottom:16px}
+.info-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;transition:border-color .2s}
+.tile:hover{border-color:rgba(124,111,255,.35)}
+.tile-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.tile-v{font-size:14px;font-weight:700;color:var(--text)}
+.avail{color:var(--a4)}
 
 /* SKILLS */
-.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.skill-group{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
-.skill-group-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:18px}
-.skill-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.badges{display:flex;flex-wrap:wrap;gap:8px}
-.badge{background:rgba(108,99,255,.12);color:var(--accent2);border:1px solid rgba(108,99,255,.25);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
-.badge.teal{background:rgba(56,189,248,.1);color:#38bdf8;border-color:rgba(56,189,248,.25)}
-.badge.green{background:rgba(52,211,153,.1);color:#34d399;border-color:rgba(52,211,153,.25)}
-.badge.amber{background:rgba(251,191,36,.1);color:#fbbf24;border-color:rgba(251,191,36,.25)}
-.badge.pink{background:rgba(236,72,153,.1);color:#ec4899;border-color:rgba(236,72,153,.25)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;transition:all .3s;position:relative;overflow:hidden}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .3s}
+.sk-card:hover::before{opacity:1}
+.sk-card:hover{border-color:rgba(124,111,255,.3);transform:translateY(-3px)}
+.sk-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sk-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sk-title{font-size:15px;font-weight:700;color:var(--text)}
+.sk-badges{display:flex;flex-wrap:wrap;gap:7px}
+.bx{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid}
+.bx-pu{background:rgba(124,111,255,.1);color:#b0a4ff;border-color:rgba(124,111,255,.22)}
+.bx-te{background:rgba(56,189,248,.08);color:#5ecfef;border-color:rgba(56,189,248,.2)}
+.bx-gr{background:rgba(52,211,153,.08);color:#52d19a;border-color:rgba(52,211,153,.2)}
+.bx-am{background:rgba(251,191,36,.08);color:#f8c94a;border-color:rgba(251,191,36,.2)}
+.bx-pk{background:rgba(236,72,153,.08);color:#f06ab5;border-color:rgba(236,72,153,.2)}
+.bx-co{background:rgba(248,113,113,.08);color:#f88080;border-color:rgba(248,113,113,.2)}
 
-/* EXPERIENCE */
-.timeline{position:relative;padding-left:30px}
-.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent3))}
-.tl-item{position:relative;margin-bottom:48px}
-.tl-dot{position:absolute;left:-38px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
-.tl-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px 28px}
-.tl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-.tl-company{font-size:18px;font-weight:700}
-.tl-period{font-size:12px;color:var(--muted);background:var(--bg3);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
-.tl-role{font-size:14px;color:var(--accent2);font-weight:600;margin-bottom:16px}
-.tl-project{background:var(--bg3);border-radius:10px;padding:16px;margin-bottom:12px;border-left:3px solid var(--accent)}
-.tl-project-name{font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:10px}
-.tl-list{list-style:none;padding:0}
-.tl-list li{font-size:13px;color:#9999bb;line-height:1.7;padding:3px 0 3px 16px;position:relative}
-.tl-list li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:11px;top:5px}
+/* EXPERIENCE TIMELINE */
+.tl{position:relative;padding-left:36px}
+.tl::before{content:'';position:absolute;left:7px;top:10px;bottom:10px;width:1.5px;background:linear-gradient(180deg,var(--accent) 0%,var(--a3) 100%)}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-dot{position:absolute;left:-33px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 12px rgba(124,111,255,.5)}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 30px;transition:border-color .3s}
+.tl-card:hover{border-color:rgba(124,111,255,.3)}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+.tl-co{font-size:19px;font-weight:800;color:var(--text);letter-spacing:-.3px}
+.tl-period{font-size:12px;color:var(--sub);background:var(--bg3);padding:5px 14px;border-radius:20px;border:1px solid var(--border)}
+.tl-role{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:20px;letter-spacing:.2px}
+.proj-block{background:var(--bg3);border-radius:12px;padding:18px 20px;margin-bottom:12px;border-left:2px solid var(--accent)}
+.proj-name{font-size:13px;font-weight:700;color:var(--a2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pn-badge{font-size:10px;font-weight:700;background:rgba(124,111,255,.15);color:var(--accent);border:1px solid rgba(124,111,255,.2);padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:1px}
+.tl-ul{list-style:none;padding:0}
+.tl-ul li{font-size:13px;color:#7070a0;line-height:1.75;padding:3px 0 3px 18px;position:relative}
+.tl-ul li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.5}
 
 /* PROJECTS */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.proj-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:border-color .3s,transform .3s}
-.proj-card:hover{border-color:var(--accent);transform:translateY(-4px)}
-.proj-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(108,99,255,.25),rgba(56,189,248,.15));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
-.proj-title{font-size:17px;font-weight:700;margin-bottom:8px}
-.proj-client{font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
-.proj-desc{font-size:13px;color:#8888aa;line-height:1.7;margin-bottom:16px}
-.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
-.proj-tag{font-size:11px;color:var(--muted);background:var(--bg3);padding:4px 10px;border-radius:20px;border:1px solid var(--border)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;transition:all .35s;cursor:default;position:relative;overflow:hidden}
+.pc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.pc:hover::after{transform:scaleX(1)}
+.pc:hover{border-color:rgba(124,111,255,.35);transform:translateY(-5px)}
+.pc-num{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:2px;margin-bottom:14px}
+.pc-title{font-size:17px;font-weight:800;margin-bottom:6px;letter-spacing:-.3px;line-height:1.3}
+.pc-client{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:14px}
+.pc-desc{font-size:13px;color:#6a6a90;line-height:1.75;margin-bottom:18px}
+.pc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pt{font-size:11px;color:var(--muted);background:rgba(255,255,255,.04);padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.06)}
 
 /* CONTACT */
-.contact-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px;text-align:center}
-.contact-title{font-size:32px;font-weight:800;margin-bottom:12px}
-.contact-sub{font-size:16px;color:var(--muted);margin-bottom:40px}
-.contact-cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
-.contact-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px 28px;display:flex;align-items:center;gap:14px;min-width:220px}
-.contact-card-icon{width:42px;height:42px;border-radius:10px;background:rgba(108,99,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.contact-info-label{font-size:11px;color:var(--muted);margin-bottom:3px}
-.contact-info-val{font-size:13px;font-weight:600}
+.contact-box{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(124,111,255,.12),transparent 70%)}
+.cta-h{font-size:clamp(26px,4vw,42px);font-weight:900;letter-spacing:-1px;margin-bottom:12px}
+.cta-sub{font-size:16px;color:var(--sub);margin-bottom:44px}
+.cta-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:22px 28px;display:flex;align-items:center;gap:16px;min-width:230px;text-align:left;transition:all .2s}
+.cta-card:hover{border-color:rgba(124,111,255,.35);transform:translateY(-2px)}
+.cta-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cta-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.cta-v{font-size:13px;font-weight:700;color:var(--text)}
 
-.edu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;display:flex;align-items:center;gap:24px;max-width:600px}
-.edu-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+/* EDU */
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:30px;display:flex;align-items:center;gap:24px;max-width:580px;transition:border-color .2s}
+.edu-card:hover{border-color:rgba(124,111,255,.3)}
+.edu-ico{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
 
-@media(max-width:700px){
-  .about-grid{grid-template-columns:1fr}
+/* FOOTER */
+footer{text-align:center;padding:36px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+footer span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner,.about-grid{grid-template-columns:1fr}
+  .skills-grid,.proj-grid{grid-template-columns:1fr 1fr}
   nav .nav-links{display:none}
-  .hero-visual{width:100%}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .skills-grid,.proj-grid{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  .hero{padding:100px 20px 60px}
 }
 </style>
 </head>
@@ -162,67 +202,65 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
   <div class="hero-inner">
-    <!-- LEFT -->
-    <div class="hero-text">
-      <div class="hero-badge">✦ Open to Opportunities</div>
-      <h1 class="hero-name">Purvesh<br/><span>Mahajan</span></h1>
-      <p class="hero-title">Sr. Power Platform Developer</p>
-      <p class="hero-desc">5+ years building enterprise-grade Power Apps, automations & BI dashboards. Turning complex business problems into elegant low-code solutions.</p>
-      <div class="hero-btns">
-        <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work</button>
-        <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+    <div>
+      <div class="hero-eyebrow">
+        <div class="eyebrow-dot"></div>
+        <span class="eyebrow-text">Available for opportunities</span>
       </div>
-      <div class="social-links">
-        <a href="https://linkedin.com/in/purveshmahajan" target="_blank" class="social-btn">
+      <h1 class="hero-name">
+        <div class="first">Purvesh</div>
+        <div class="last">Mahajan</div>
+      </h1>
+      <p class="hero-role">Sr. Power Platform Developer &nbsp;·&nbsp; Pune, India</p>
+      <p class="hero-desc">5+ years building enterprise-grade Power Apps, intelligent automations and live BI dashboards — turning complex business challenges into scalable low-code solutions.</p>
+      <div class="hero-actions">
+        <button class="btn-grad" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work</button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+      </div>
+      <div class="social-row">
+        <a href="https://linkedin.com/in/purveshmahajan" target="_blank" class="soc-btn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
         </a>
-        <a href="https://mahajanpurvesh.github.io/" target="_blank" class="social-btn">
+        <a href="https://mahajanpurvesh.github.io/" target="_blank" class="soc-btn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
           GitHub
         </a>
-        <a href="mailto:purumahajan0707@gmail.com" class="social-btn">
+        <a href="mailto:purumahajan0707@gmail.com" class="soc-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-          Email Me
+          Email
         </a>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Exp.</div></div>
-        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Workflows</div></div>
-        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Projects</div></div>
-        <div class="stat"><div class="stat-num">2</div><div class="stat-label">Companies</div></div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-n">5+</div><div class="stat-l">Years Exp</div></div>
+        <div class="stat-box"><div class="stat-n">10+</div><div class="stat-l">Workflows</div></div>
+        <div class="stat-box"><div class="stat-n">5+</div><div class="stat-l">Projects</div></div>
+        <div class="stat-box"><div class="stat-n">2</div><div class="stat-l">Companies</div></div>
       </div>
     </div>
 
-    <!-- RIGHT: ANIMATED CODE + TECH STACK -->
-    <div class="hero-visual">
-      <div class="code-window">
-        <div class="code-titlebar">
-          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-          <span class="code-filename">powerPlatform.js</span>
+    <div>
+      <div class="terminal">
+        <div class="term-bar">
+          <div class="tb tb1"></div><div class="tb tb2"></div><div class="tb tb3"></div>
+          <span class="term-title">portfolio.config.js</span>
         </div>
-        <div class="code-body" id="codeBody"></div>
+        <div class="term-body" id="termBody"></div>
       </div>
-      <div class="tech-strip">
-        <div class="tech-strip-label">// Tech Stack</div>
-        <div class="tech-icons">
-          <div class="tech-pill"><div class="tech-dot" style="background:#6c63ff"></div>Power Apps</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#38bdf8"></div>Power Automate</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#34d399"></div>Dataverse</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#fbbf24"></div>Power BI</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#f07178"></div>SharePoint</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#c792ea"></div>Salesforce</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#82aaff"></div>REST APIs</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#ec4899"></div>Adobe Sign</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#ff9f43"></div>SQL</div>
-          <div class="tech-pill"><div class="tech-dot" style="background:#00cec9"></div>GCP BigQuery</div>
-        </div>
+      <div class="stack-strip">
+        <div class="stack-label">// tech_stack.json</div>
+        <div class="stack-pills" id="stackPills"></div>
       </div>
     </div>
   </div>
@@ -230,87 +268,96 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
 <div class="divider"></div>
 
 <!-- ABOUT -->
-<section id="about">
-  <div class="sec-label">Who I Am</div>
-  <div class="sec-title">About <span>Me</span></div>
+<div class="wrap"><section class="sec" id="about">
+  <div class="sec-head">
+    <div class="sec-tag">Who I Am</div>
+    <h2 class="sec-h">About <em>Me</em></h2>
+    <p class="sec-sub">Turning enterprise challenges into elegant, low-code solutions since 2021.</p>
+  </div>
   <div class="about-grid">
-    <div class="about-text">
-      <p>I'm a Senior Power Platform Developer based in Pune, Maharashtra with over 5 years of hands-on experience delivering enterprise-grade business applications and automation solutions.</p>
-      <p>My expertise spans Canvas & Model-Driven Apps, Power Automate flows, Dataverse architecture, and real-time BI dashboards. I thrive on translating complex business challenges into elegant, scalable low-code solutions.</p>
-      <p>I've led full solution lifecycle projects — from requirements gathering and SDDs all the way through UAT, production deployment, and Hypercare — for clients like Pfizer.</p>
+    <div>
+      <p class="about-p">I'm a Senior Power Platform Developer based in Pune with over 5 years of hands-on experience designing and delivering enterprise-grade business applications and automation solutions.</p>
+      <p class="about-p">My core expertise spans Canvas & Model-Driven Apps, Power Automate flows, Dataverse architecture, and real-time BI dashboards. I thrive on translating complex business challenges into elegant, scalable low-code solutions that actually work in production.</p>
+      <p class="about-p">I have led full solution lifecycle projects — from requirements gathering and Solution Design Documents through UAT, production deployment, and Hypercare — for global clients including Pfizer.</p>
     </div>
-    <div class="info-grid">
-      <div class="info-item"><div class="info-label">Location</div><div class="info-val">Pune, Maharashtra</div></div>
-      <div class="info-item"><div class="info-label">Experience</div><div class="info-val">5+ Years</div></div>
-      <div class="info-item"><div class="info-label">Email</div><div class="info-val" style="font-size:12px">purumahajan0707@gmail.com</div></div>
-      <div class="info-item"><div class="info-label">Phone</div><div class="info-val">+91-8796817605</div></div>
-      <div class="info-item"><div class="info-label">Availability</div><div class="info-val" style="color:#34d399">Open to Work</div></div>
-      <div class="info-item"><div class="info-label">Focus</div><div class="info-val">Power Platform</div></div>
+    <div class="info-tiles">
+      <div class="tile"><div class="tile-l">Location</div><div class="tile-v">Pune, Maharashtra</div></div>
+      <div class="tile"><div class="tile-l">Experience</div><div class="tile-v">5+ Years</div></div>
+      <div class="tile"><div class="tile-l">Email</div><div class="tile-v" style="font-size:12px">purumahajan0707@gmail.com</div></div>
+      <div class="tile"><div class="tile-l">Phone</div><div class="tile-v">+91-8796817605</div></div>
+      <div class="tile"><div class="tile-l">Status</div><div class="tile-v avail">● Open to Work</div></div>
+      <div class="tile"><div class="tile-l">Speciality</div><div class="tile-v">Power Platform</div></div>
     </div>
   </div>
-</section>
+</section></div>
 <div class="divider"></div>
 
 <!-- SKILLS -->
-<section id="skills">
-  <div class="sec-label">What I Know</div>
-  <div class="sec-title">Core <span>Competencies</span></div>
-  <div class="skill-groups">
-    <div class="skill-group">
-      <div class="skill-group-title"><div class="skill-icon" style="background:rgba(108,99,255,.2)">⚡</div>Power Apps</div>
-      <div class="badges"><span class="badge">Canvas Apps</span><span class="badge">Model-Driven Apps</span><span class="badge">Custom Pages</span><span class="badge">Business Rules</span><span class="badge">PCF Controls</span></div>
+<div class="wrap"><section class="sec" id="skills">
+  <div class="sec-head">
+    <div class="sec-tag">Expertise</div>
+    <h2 class="sec-h">Core <em>Competencies</em></h2>
+    <p class="sec-sub">A full-stack of low-code, automation and integration capabilities.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="sk-card">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(124,111,255,.15)">⚡</div><div class="sk-title">Power Apps</div></div>
+      <div class="sk-badges"><span class="bx bx-pu">Canvas Apps</span><span class="bx bx-pu">Model-Driven</span><span class="bx bx-pu">Custom Pages</span><span class="bx bx-pu">Business Rules</span><span class="bx bx-pu">PCF Controls</span></div>
     </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><div class="skill-icon" style="background:rgba(56,189,248,.15)">🔄</div>Power Automate</div>
-      <div class="badges"><span class="badge teal">Cloud Flows</span><span class="badge teal">Scheduled Flows</span><span class="badge teal">BPF</span><span class="badge teal">HTTP Connectors</span><span class="badge teal">Custom Connectors</span></div>
+    <div class="sk-card">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(56,189,248,.1)">🔄</div><div class="sk-title">Power Automate</div></div>
+      <div class="sk-badges"><span class="bx bx-te">Cloud Flows</span><span class="bx bx-te">Scheduled Flows</span><span class="bx bx-te">BPF</span><span class="bx bx-te">HTTP Connectors</span><span class="bx bx-te">Custom Connectors</span></div>
     </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><div class="skill-icon" style="background:rgba(52,211,153,.15)">🗄️</div>Dataverse</div>
-      <div class="badges"><span class="badge green">Table Design</span><span class="badge green">Forms & Views</span><span class="badge green">Relationships</span><span class="badge green">Field Validation</span></div>
+    <div class="sk-card">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(52,211,153,.1)">🗄️</div><div class="sk-title">Dataverse</div></div>
+      <div class="sk-badges"><span class="bx bx-gr">Table Design</span><span class="bx bx-gr">Forms & Views</span><span class="bx bx-gr">Relationships</span><span class="bx bx-gr">Field Validation</span></div>
     </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><div class="skill-icon" style="background:rgba(251,191,36,.15)">🔗</div>Integrations</div>
-      <div class="badges"><span class="badge amber">REST APIs</span><span class="badge amber">SharePoint</span><span class="badge amber">Adobe Sign</span><span class="badge amber">Salesforce</span><span class="badge amber">SQL</span><span class="badge amber">GCP BigQuery</span></div>
+    <div class="sk-card">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(251,191,36,.1)">🔗</div><div class="sk-title">Integrations</div></div>
+      <div class="sk-badges"><span class="bx bx-am">REST APIs</span><span class="bx bx-am">SharePoint</span><span class="bx bx-am">Adobe Sign</span><span class="bx bx-am">Salesforce</span><span class="bx bx-am">SQL</span><span class="bx bx-am">GCP BigQuery</span></div>
     </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><div class="skill-icon" style="background:rgba(236,72,153,.15)">📊</div>Visualization & BI</div>
-      <div class="badges"><span class="badge pink">Power BI</span><span class="badge pink">Splunk</span><span class="badge pink">Tableau</span><span class="badge pink">KPI Dashboards</span></div>
+    <div class="sk-card">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(236,72,153,.1)">📊</div><div class="sk-title">Visualization & BI</div></div>
+      <div class="sk-badges"><span class="bx bx-pk">Power BI</span><span class="bx bx-pk">Splunk</span><span class="bx bx-pk">Tableau</span><span class="bx bx-pk">KPI Dashboards</span><span class="bx bx-pk">Real-time Analytics</span></div>
     </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><div class="skill-icon" style="background:rgba(108,99,255,.2)">🛠️</div>Tools & Other</div>
-      <div class="badges"><span class="badge">Python</span><span class="badge">JavaScript</span><span class="badge">Automation Anywhere</span><span class="badge">Jira</span><span class="badge">Microsoft Teams</span></div>
+    <div class="sk-card">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(248,113,113,.1)">🛠️</div><div class="sk-title">Tools & Scripting</div></div>
+      <div class="sk-badges"><span class="bx bx-co">Python</span><span class="bx bx-co">JavaScript</span><span class="bx bx-co">Automation Anywhere</span><span class="bx bx-co">Jira</span><span class="bx bx-co">MS Teams</span></div>
     </div>
   </div>
-</section>
+</section></div>
 <div class="divider"></div>
 
 <!-- EXPERIENCE -->
-<section id="experience">
-  <div class="sec-label">Career Journey</div>
-  <div class="sec-title">Work <span>Experience</span></div>
-  <div class="timeline">
+<div class="wrap"><section class="sec" id="experience">
+  <div class="sec-head">
+    <div class="sec-tag">Career</div>
+    <h2 class="sec-h">Work <em>Experience</em></h2>
+    <p class="sec-sub">Enterprise solutions delivered across pharma, finance, and tech sectors.</p>
+  </div>
+  <div class="tl">
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-card">
-        <div class="tl-header">
-          <div class="tl-company">MResult Technologies Pvt Ltd</div>
+        <div class="tl-top">
+          <div class="tl-co">MResult Technologies Pvt Ltd</div>
           <div class="tl-period">Aug 2024 – Present</div>
         </div>
-        <div class="tl-role">Sr. Power Platform Developer · Pune, India</div>
-        <div class="tl-project">
-          <div class="tl-project-name">🏢 ISACCP – Rapid Change Control (Client: Pfizer)</div>
-          <ul class="tl-list">
+        <div class="tl-role">Sr. Power Platform Developer &nbsp;·&nbsp; Pune, India</div>
+        <div class="proj-block">
+          <div class="proj-name">ISACCP – Rapid Change Control <span class="pn-badge">Client: Pfizer</span></div>
+          <ul class="tl-ul">
             <li>Architected a hybrid Canvas + Model-Driven App solution to manage enterprise change control requests end-to-end.</li>
-            <li>Designed custom Dataverse tables with business rules for field locking, dynamic visibility, and role-based assignment.</li>
+            <li>Designed custom Dataverse tables with extensive business rules for field locking, dynamic visibility and role-based assignment.</li>
             <li>Implemented complex status-transition logic (Open → Authorized → In Progress → Completed) using Cloud Flows and BPFs.</li>
             <li>Integrated Power BI dashboard for live KPI analytics and real-time request tracking.</li>
             <li>Built requestor, approver and stakeholder notification flows with SharePoint sync and auto-cleanup via scheduled flows.</li>
           </ul>
         </div>
-        <div class="tl-project">
-          <div class="tl-project-name">🏠 Resource Assessment Portal (Internal)</div>
-          <ul class="tl-list">
-            <li>Built a Power Apps portal on Dataverse to track project assignments and bench availability organisation-wide.</li>
+        <div class="proj-block">
+          <div class="proj-name">Resource Assessment Portal <span class="pn-badge">Internal</span></div>
+          <ul class="tl-ul">
+            <li>Built a Power Apps portal on Dataverse to track project assignments and bench availability across the organisation.</li>
             <li>Automated assignment notifications and audit log tracking via Power Automate flows.</li>
           </ul>
         </div>
@@ -319,160 +366,182 @@ section{padding:90px 32px;max-width:1100px;margin:0 auto}
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-card">
-        <div class="tl-header">
-          <div class="tl-company">Neutrino Tech Systems</div>
+        <div class="tl-top">
+          <div class="tl-co">Neutrino Tech Systems</div>
           <div class="tl-period">Feb 2021 – Aug 2024</div>
         </div>
-        <div class="tl-role">Power Platform Developer · Pune, India</div>
-        <ul class="tl-list" style="margin-top:8px">
+        <div class="tl-role">Power Platform Developer &nbsp;·&nbsp; Pune, India</div>
+        <ul class="tl-ul" style="margin-top:6px">
           <li>Developed 10+ Power Automate workflows integrated with SharePoint to streamline business process operations.</li>
-          <li>Designed and delivered Power Apps solutions for request management, integrated with Dataverse and Power BI.</li>
-          <li>Built exception handling, status-based notification flows, and BPA using Cloud Flows and custom connectors.</li>
-          <li>Led Proof of Concepts (POCs) and collaborated with business analysts to gather and document requirements.</li>
+          <li>Designed and delivered Power Apps solutions for request management, fully integrated with Dataverse and Power BI.</li>
+          <li>Built exception handling, status-based notification flows and business process automation using Cloud Flows and custom connectors.</li>
+          <li>Led Proof of Concepts (POCs) and collaborated with business analysts to gather, refine and document requirements.</li>
           <li>Drafted Solution Design Documents (SDDs) and ensured delivery quality via peer code reviews.</li>
           <li>Provided Hypercare and production deployment support for enterprise applications.</li>
         </ul>
       </div>
     </div>
   </div>
-</section>
+</section></div>
 <div class="divider"></div>
 
 <!-- PROJECTS -->
-<section id="projects">
-  <div class="sec-label">What I've Built</div>
-  <div class="sec-title">Key <span>Projects</span></div>
-  <div class="projects-grid">
-    <div class="proj-card">
-      <div class="proj-icon">🔄</div>
-      <div class="proj-client">Pfizer · MResult</div>
-      <div class="proj-title">ISACCP – Rapid Change Control</div>
-      <div class="proj-desc">Enterprise hybrid Canvas + Model-Driven App for end-to-end change control request management with complex status-transition logic and live Power BI KPI tracking.</div>
-      <div class="proj-tags"><span class="proj-tag">Canvas App</span><span class="proj-tag">Model-Driven</span><span class="proj-tag">Dataverse</span><span class="proj-tag">Power BI</span><span class="proj-tag">BPF</span></div>
+<div class="wrap"><section class="sec" id="projects">
+  <div class="sec-head">
+    <div class="sec-tag">Portfolio</div>
+    <h2 class="sec-h">Key <em>Projects</em></h2>
+    <p class="sec-sub">Enterprise-scale solutions built with Microsoft Power Platform.</p>
+  </div>
+  <div class="proj-grid">
+    <div class="pc">
+      <div class="pc-num">01 &nbsp;/&nbsp; PFIZER</div>
+      <div class="pc-title">ISACCP Rapid Change Control</div>
+      <div class="pc-client">MResult Technologies</div>
+      <div class="pc-desc">Hybrid Canvas + Model-Driven enterprise app for end-to-end change control request management with complex status-transition logic and live Power BI KPIs.</div>
+      <div class="pc-tags"><span class="pt">Canvas App</span><span class="pt">Model-Driven</span><span class="pt">Dataverse</span><span class="pt">Power BI</span><span class="pt">BPF</span><span class="pt">SharePoint</span></div>
     </div>
-    <div class="proj-card">
-      <div class="proj-icon">💰</div>
-      <div class="proj-client">Neutrino Tech Systems</div>
-      <div class="proj-title">AOP – Annual Prioritization</div>
-      <div class="proj-desc">Role-based Power Apps solution for annual budgeting workflows pulling 10–14 critical columns from Salesforce into SharePoint, with user matrix-driven field visibility.</div>
-      <div class="proj-tags"><span class="proj-tag">Power Apps</span><span class="proj-tag">Salesforce</span><span class="proj-tag">SharePoint</span><span class="proj-tag">Power Automate</span></div>
+    <div class="pc">
+      <div class="pc-num">02 &nbsp;/&nbsp; BUDGETING</div>
+      <div class="pc-title">AOP – Annual Prioritization</div>
+      <div class="pc-client">MResult Technologies</div>
+      <div class="pc-desc">Role-based Power Apps solution for annual budgeting workflows pulling 10–14 critical columns from Salesforce into SharePoint, with user matrix-driven field visibility.</div>
+      <div class="pc-tags"><span class="pt">Power Apps</span><span class="pt">Salesforce</span><span class="pt">SharePoint</span><span class="pt">Power Automate</span></div>
     </div>
-    <div class="proj-card">
-      <div class="proj-icon">✍️</div>
-      <div class="proj-client">Neutrino Tech Systems</div>
-      <div class="proj-title">LSC GMB – Digital Signature</div>
-      <div class="proj-desc">Power Apps & Power Automate solution integrating Adobe Sign for digital signatures, automating request flows and SharePoint list management end-to-end.</div>
-      <div class="proj-tags"><span class="proj-tag">Adobe Sign</span><span class="proj-tag">Power Apps</span><span class="proj-tag">Power Automate</span><span class="proj-tag">SharePoint</span></div>
+    <div class="pc">
+      <div class="pc-num">03 &nbsp;/&nbsp; E-SIGN</div>
+      <div class="pc-title">LSC GMB Digital Signature</div>
+      <div class="pc-client">Neutrino Tech Systems</div>
+      <div class="pc-desc">Power Apps & Power Automate solution integrating Adobe Sign for digital signatures — automating request flows and SharePoint list management end-to-end.</div>
+      <div class="pc-tags"><span class="pt">Adobe Sign</span><span class="pt">Power Apps</span><span class="pt">Power Automate</span><span class="pt">SharePoint</span></div>
     </div>
-    <div class="proj-card">
-      <div class="proj-icon">📊</div>
-      <div class="proj-client">Neutrino Tech Systems</div>
-      <div class="proj-title">3PL AR Offset – Auto Reconciliation</div>
-      <div class="proj-desc">Power Automate flows to match credit/debit entries, integrating Excel data into web apps via HTTP connectors with automated error handling and logging.</div>
-      <div class="proj-tags"><span class="proj-tag">Power Automate</span><span class="proj-tag">HTTP Connectors</span><span class="proj-tag">Excel</span><span class="proj-tag">REST API</span></div>
+    <div class="pc">
+      <div class="pc-num">04 &nbsp;/&nbsp; FINANCE</div>
+      <div class="pc-title">3PL AR Offset Reconciliation</div>
+      <div class="pc-client">Neutrino Tech Systems</div>
+      <div class="pc-desc">Power Automate flows to match credit/debit entries — integrating Excel data via HTTP connectors with automated error handling, logging and notifications.</div>
+      <div class="pc-tags"><span class="pt">Power Automate</span><span class="pt">HTTP Connectors</span><span class="pt">Excel</span><span class="pt">REST API</span></div>
     </div>
-    <div class="proj-card">
-      <div class="proj-icon">🧑‍💼</div>
-      <div class="proj-client">MResult Technologies</div>
-      <div class="proj-title">Resource Assessment Portal</div>
-      <div class="proj-desc">Internal Power Apps portal on Dataverse tracking project assignments and bench availability organisation-wide, with automated notifications and audit log tracking.</div>
-      <div class="proj-tags"><span class="proj-tag">Power Apps</span><span class="proj-tag">Dataverse</span><span class="proj-tag">Power Automate</span></div>
+    <div class="pc">
+      <div class="pc-num">05 &nbsp;/&nbsp; HR TECH</div>
+      <div class="pc-title">Resource Assessment Portal</div>
+      <div class="pc-client">MResult Technologies</div>
+      <div class="pc-desc">Internal Power Apps portal on Dataverse tracking project assignments and bench availability org-wide, with automated notifications and full audit log tracking.</div>
+      <div class="pc-tags"><span class="pt">Power Apps</span><span class="pt">Dataverse</span><span class="pt">Power Automate</span><span class="pt">Lookup Relations</span></div>
     </div>
   </div>
-</section>
+</section></div>
 <div class="divider"></div>
 
 <!-- EDUCATION -->
-<section id="education">
-  <div class="sec-label">Academic Background</div>
-  <div class="sec-title"><span>Education</span></div>
+<div class="wrap"><section class="sec" id="education" style="padding-bottom:0">
+  <div class="sec-head">
+    <div class="sec-tag">Academic</div>
+    <h2 class="sec-h"><em>Education</em></h2>
+  </div>
   <div class="edu-card">
-    <div class="edu-icon">🎓</div>
+    <div class="edu-ico">🎓</div>
     <div>
-      <div style="font-size:17px;font-weight:700;margin-bottom:4px">Bachelor of Engineering (B.E.)</div>
-      <div style="font-size:14px;color:var(--accent2);margin-bottom:4px">Computer Science / Information Technology</div>
-      <div style="font-size:13px;color:var(--muted);margin-top:4px">Maharashtra, India</div>
+      <div style="font-size:18px;font-weight:800;margin-bottom:5px;letter-spacing:-.3px">Bachelor of Engineering (B.E.)</div>
+      <div style="font-size:14px;color:var(--a2);font-weight:600;margin-bottom:5px">Computer Science / Information Technology</div>
+      <div style="font-size:13px;color:var(--muted)">Maharashtra, India</div>
     </div>
   </div>
-</section>
-<div class="divider"></div>
+</section></div>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="contact-wrap">
-    <div class="sec-label" style="margin-bottom:12px">Let's Connect</div>
-    <div class="contact-title">Ready to work <span style="background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">together?</span></div>
-    <div class="contact-sub">I'm currently open to new opportunities. Let's build something great.</div>
-    <div class="contact-cards">
-      <div class="contact-card"><div class="contact-card-icon">📧</div><div><div class="contact-info-label">Email</div><div class="contact-info-val">purumahajan0707@gmail.com</div></div></div>
-      <div class="contact-card"><div class="contact-card-icon">📱</div><div><div class="contact-info-label">Phone</div><div class="contact-info-val">+91-8796817605</div></div></div>
-      <div class="contact-card"><div class="contact-card-icon">📍</div><div><div class="contact-info-label">Location</div><div class="contact-info-val">Pune, Maharashtra</div></div></div>
+<div class="wrap"><section class="sec" id="contact">
+  <div class="contact-box">
+    <div class="sec-tag" style="margin-bottom:14px">Let's Connect</div>
+    <h2 class="cta-h">Ready to build something <em style="font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">great together?</em></h2>
+    <p class="cta-sub">I'm currently open to new opportunities — full-time or contract. Reach out anytime.</p>
+    <div class="cta-cards">
+      <div class="cta-card">
+        <div class="cta-ico" style="background:rgba(124,111,255,.15)">📧</div>
+        <div><div class="cta-l">Email</div><div class="cta-v" style="font-size:12px">purumahajan0707@gmail.com</div></div>
+      </div>
+      <div class="cta-card">
+        <div class="cta-ico" style="background:rgba(56,189,248,.12)">📱</div>
+        <div><div class="cta-l">Phone</div><div class="cta-v">+91-8796817605</div></div>
+      </div>
+      <div class="cta-card">
+        <div class="cta-ico" style="background:rgba(52,211,153,.1)">📍</div>
+        <div><div class="cta-l">Location</div><div class="cta-v">Pune, Maharashtra</div></div>
+      </div>
     </div>
   </div>
-</section>
+</section></div>
 
-<footer style="text-align:center;padding:32px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)">
-  © 2025 Purvesh Mahajan · Built with passion for great work
-</footer>
+<footer>© 2025 <span>Purvesh Mahajan</span> &nbsp;·&nbsp; Sr. Power Platform Developer &nbsp;·&nbsp; Made with passion</footer>
 
 <script>
-const lines = [
-  {t:'cm', c:'// Sr. Power Platform Developer'},
-  {t:'cm', c:'// 5+ years · Pune, India'},
-  {t:'blank'},
-  {t:'kw', c:'const ', rest:[{t:'var',c:'developer'},{t:'op',c:' = {'}]},
-  {t:'prop', k:'  name', v:'"Purvesh Mahajan"'},
-  {t:'prop', k:'  experience', v:'"5+ Years"'},
-  {t:'prop', k:'  role', v:'"Sr. Power Platform Dev"'},
-  {t:'prop', k:'  location', v:'"Pune, India"'},
-  {t:'blank'},
-  {t:'prop', k:'  skills', v:'['},
-  {t:'arr', c:'    "Power Apps", "Power Automate"'},
-  {t:'arr', c:'    "Dataverse", "Power BI"'},
-  {t:'arr', c:'    "REST APIs", "SharePoint"'},
-  {t:'raw', c:'  ],'},
-  {t:'blank'},
-  {t:'raw', c:'  <span class="fn">buildSolution</span><span class="op">(</span><span class="var">challenge</span><span class="op">) {</span>'},
-  {t:'raw', c:'    <span class="kw">return</span> <span class="fn">lowCode</span><span class="op">.</span><span class="fn">solve</span><span class="op">(</span><span class="var">challenge</span><span class="op">);</span>'},
-  {t:'raw', c:'  <span class="op">}</span>'},
-  {t:'raw', c:'<span class="op">};</span>'},
+const codeLines = [
+  {h:'<span class="cm">// Sr. Power Platform Developer</span>'},
+  {h:'<span class="cm">// 5+ years · Enterprise Solutions</span>'},
+  {h:''},
+  {h:'<span class="kw">const</span> <span class="vr">dev</span> <span class="op">=</span> <span class="op">{</span>'},
+  {h:'&nbsp;&nbsp;<span class="fn">name</span><span class="op">:</span> <span class="str">"Purvesh Mahajan"</span><span class="op">,</span>'},
+  {h:'&nbsp;&nbsp;<span class="fn">title</span><span class="op">:</span> <span class="str">"Sr. Power Platform Dev"</span><span class="op">,</span>'},
+  {h:'&nbsp;&nbsp;<span class="fn">location</span><span class="op">:</span> <span class="str">"Pune, India"</span><span class="op">,</span>'},
+  {h:'&nbsp;&nbsp;<span class="fn">experience</span><span class="op">:</span> <span class="nm">5</span><span class="op">,</span>'},
+  {h:''},
+  {h:'&nbsp;&nbsp;<span class="fn">stack</span><span class="op">:</span> <span class="op">[</span>'},
+  {h:'&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"PowerApps"</span><span class="op">,</span> <span class="str">"PowerAutomate"</span><span class="op">,</span>'},
+  {h:'&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Dataverse"</span><span class="op">,</span> <span class="str">"PowerBI"</span>'},
+  {h:'&nbsp;&nbsp;<span class="op">],</span>'},
+  {h:''},
+  {h:'&nbsp;&nbsp;<span class="fn">solve</span><span class="op">(</span><span class="vr">challenge</span><span class="op">) {</span>'},
+  {h:'&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="cls">LowCode</span><span class="op">.</span><span class="fn">build</span><span class="op">(</span><span class="vr">challenge</span><span class="op">);</span>'},
+  {h:'&nbsp;&nbsp;<span class="op">}</span>'},
+  {h:'<span class="op">};</span>'},
 ];
 
-function renderLine(l){
-  if(l.t==='blank') return '<div style="height:8px"></div>';
-  if(l.t==='cm') return `<div class="code-line"><span class="ln"></span><span class="cm">${l.c}</span></div>`;
-  if(l.t==='kw') return `<div class="code-line"><span class="ln"></span><span class="kw">${l.c}</span>${(l.rest||[]).map(r=>`<span class="${r.t}">${r.c}</span>`).join('')}</div>`;
-  if(l.t==='prop') return `<div class="code-line"><span class="ln"></span><span class="var">${l.k}</span><span class="op">: </span><span class="str">${l.v}</span><span class="op">,</span></div>`;
-  if(l.t==='arr') return `<div class="code-line"><span class="ln"></span><span class="str">${l.c}</span></div>`;
-  if(l.t==='raw') return `<div class="code-line"><span class="ln"></span>${l.c}</div>`;
-  return '';
-}
-
-const body = document.getElementById('codeBody');
-let idx = 0;
-function typeLine(){
-  if(idx < lines.length){
-    body.innerHTML += renderLine(lines[idx]);
-    idx++;
-    setTimeout(typeLine, idx < 4 ? 120 : 80);
+const tb = document.getElementById('termBody');
+let i = 0;
+function type(){
+  if(i < codeLines.length){
+    const d = document.createElement('div');
+    d.className = 'cl';
+    d.innerHTML = `<span class="ln">${String(i+1).padStart(2,'0')}</span><span>${codeLines[i].h||''}</span>`;
+    tb.appendChild(d);
+    i++;
+    setTimeout(type, i < 3 ? 100 : 60);
   } else {
-    body.innerHTML += '<div class="code-line"><span class="ln"></span><span class="cursor"></span></div>';
+    const d = document.createElement('div');
+    d.className = 'cl';
+    d.innerHTML = '<span class="ln"></span><span><span class="cursor"></span></span>';
+    tb.appendChild(d);
   }
 }
-setTimeout(typeLine, 600);
+setTimeout(type, 700);
 
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
-  });
+const stack = [
+  {l:'Power Apps',c:'#7c6fff'},{l:'Power Automate',c:'#38bdf8'},
+  {l:'Dataverse',c:'#34d399'},{l:'Power BI',c:'#fbbf24'},
+  {l:'SharePoint',c:'#f06ab5'},{l:'Salesforce',c:'#60a5fa'},
+  {l:'REST APIs',c:'#a78bfa'},{l:'Adobe Sign',c:'#f87171'},
+  {l:'SQL',c:'#fb923c'},{l:'GCP BigQuery',c:'#4ade80'},
+  {l:'Jira',c:'#818cf8'},{l:'JavaScript',c:'#facc15'},
+];
+const sp = document.getElementById('stackPills');
+stack.forEach(s=>{
+  const el = document.createElement('div');
+  el.className = 'sp';
+  el.innerHTML = `<div class="sd" style="background:${s.c}"></div>${s.l}`;
+  sp.appendChild(el);
 });
 
 const obs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});
-},{threshold:0.1});
-document.querySelectorAll('.proj-card,.skill-group,.tl-card,.edu-card').forEach(el=>{
-  el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s,transform .5s';
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.pc,.sk-card,.tl-card,.edu-card,.cta-card,.tile').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .6s ease, transform .6s ease';
   obs.observe(el);
 });
 </script>
